@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ouroboros Inc.</title>
+<meta name="claude:search" content="A single, unsettling landing page for a fictional company called Ouroboros Inc. A black-and-white engraved serpent eating its own tail turns slowly around the company name, set in an engraved serif, on a background that fades from white in the middle to gray at the edges. The only line of text asks the visitor whether they are sure they should be here. Resembles an ARG or mystery-company splash page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, withholding, faintly threatening — a door that should have stayed shut.
+   IDEA: an engraved seal under a single lamp: white where the light falls, gray beyond it.
+   PICTURE: the engraved ouroboros, slowly turning, with "Ouroboros Inc." in the ring.
+   COLOUR and TYPE: white to gray and ink black, navy kept for selection and focus; Academy Engraved for the mark, Aptos for the line.
+   LAYOUT: seal centred, the question beneath, nothing else. */
+:root{color-scheme:light;--ink:#000;--navy:#14213d;
+  --engraved:"Academy Engraved LET","AcademyEngravedLetPlain","Cormorant Garamond",Georgia,serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);
+  background:radial-gradient(ellipse 70% 75% at 50% 45%,#fff 0%,#fff 26%,#bdbdbd 50%,#3a3a3a 78%,#080808 100%) fixed #080808;
+  font:17px/1.5 Aptos,"Segoe UI Variable Text","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  overflow-x:clip;display:grid;place-items:center;min-height:100svh}
+::selection{background:var(--navy);color:#fff}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+
+main{display:flex;flex-direction:column;align-items:center;gap:clamp(24px,5vh,56px);padding:clamp(28px,6vh,72px) max(5vw,16px)}
+
+.seal{position:relative;width:min(80vw,56svh,460px);aspect-ratio:1;container-type:inline-size;
+  display:grid;place-items:center}
+.seal img{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%;
+  mix-blend-mode:multiply;animation:turn 150s linear infinite}
+.seal h1{position:relative;margin:0;white-space:nowrap;
+  font:400 7.4cqw/1 var(--engraved);text-box:trim-both cap alphabetic}
+
+.q{margin:0;max-width:22em;text-align:center;font-family:var(--engraved);
+  font-size:clamp(24px,4.2vw,44px);line-height:1.15;font-weight:400;text-wrap:balance;
+  opacity:0;animation:rise 3.5s 1s ease forwards}
+
+@keyframes turn{to{transform:rotate(-360deg)}}
+@keyframes rise{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.seal img{animation:none}.q{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<main>
+  <div class="seal">
+    <img src="logo.png" alt="" width="632" height="632">
+    <h1>Ouroboros Inc.</h1>
+  </div>
+  <p class="q">are you sure you should be here?</p>
+</main>
+</body>
+</html>
